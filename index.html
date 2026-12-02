@@ -7,1025 +7,129 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="SiteMind">
-<meta name="description" content="Le premier cerveau autonome de chantier. Photo ou voix → jumeau sémantique → action automatique.">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-192.png">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
-<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
+<link rel="icon" href="icon-192.png">
 <title>SiteMind</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
-:root {
-  --bg: #050505;
-  --surface: #0c0c0c;
-  --surface2: #121212;
-  --border: rgba(255,255,255,0.06);
-  --border2: rgba(255,255,255,0.1);
-  --text: #f5f5f5;
-  --muted: #6b6b6b;
-  --accent: #00ffa3;
-  --accent-dim: rgba(0,255,163,0.12);
-  --red: #ff4d6a;
-  --red-dim: rgba(255,77,106,0.12);
-  --orange: #ff9f1c;
-  --orange-dim: rgba(255,159,28,0.12);
-  --radius: 20px;
-}
-* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-html, body {
-  height: 100%;
-  background: var(--bg);
-  color: var(--text);
-  font-family: 'Inter', -apple-system, system-ui, sans-serif;
-  overflow-x: hidden;
-  -webkit-font-smoothing: antialiased;
-}
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  background: 
-    radial-gradient(ellipse 80% 50% at 50% -20%, rgba(0,255,163,0.08), transparent),
-    radial-gradient(ellipse 60% 40% at 100% 50%, rgba(59,130,246,0.05), transparent),
-    radial-gradient(ellipse 50% 30% at 0% 80%, rgba(255,77,106,0.04), transparent);
-  pointer-events: none;
-  z-index: 0;
-}
-header {
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 14px 16px;
-  padding-top: calc(14px + env(safe-area-inset-top));
-  background: rgba(5,5,5,0.78);
-  backdrop-filter: blur(28px) saturate(180%);
-  -webkit-backdrop-filter: blur(28px) saturate(180%);
-  border-bottom: 1px solid var(--border);
-}
-.logo {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-weight: 800;
-  font-size: 17px;
-  letter-spacing: -0.5px;
-}
-.logo-mark {
-  width: 30px;
-  height: 30px;
-  border-radius: 9px;
-  background: linear-gradient(135deg, #00ffa3, #3b82f6);
-  display: grid;
-  place-items: center;
-  font-size: 15px;
-  color: #000;
-  font-weight: 900;
-  box-shadow: 0 2px 12px rgba(0,255,163,0.25);
-}
-.logo span { color: var(--accent); }
-.header-actions {
-  margin-left: auto;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-.icon-btn {
-  width: 36px;
-  height: 36px;
-  border-radius: 10px;
-  background: rgba(255,255,255,0.05);
-  border: 1px solid var(--border);
-  color: var(--text);
-  display: grid;
-  place-items: center;
-  font-size: 15px;
-  cursor: pointer;
-}
-.live {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 11px;
-  font-weight: 600;
-  color: var(--accent);
-  background: var(--accent-dim);
-  padding: 5px 10px;
-  border-radius: 20px;
-  letter-spacing: 0.3px;
-}
-.live-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--accent);
-  box-shadow: 0 0 8px var(--accent);
-  animation: pulse-dot 2s ease-in-out infinite;
-}
-@keyframes pulse-dot {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.45; transform: scale(0.85); }
-}
-main {
-  position: relative;
-  z-index: 1;
-  max-width: 480px;
-  margin: 0 auto;
-  padding: 4px 16px 150px;
-}
-.hero {
-  text-align: center;
-  padding: 32px 8px 24px;
-}
-.hero-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 11px;
-  font-weight: 600;
-  color: var(--accent);
-  background: var(--accent-dim);
-  padding: 5px 12px;
-  border-radius: 20px;
-  margin-bottom: 14px;
-  letter-spacing: 0.4px;
-}
-.hero h1 {
-  font-size: 30px;
-  font-weight: 800;
-  letter-spacing: -1.3px;
-  line-height: 1.12;
-  background: linear-gradient(180deg, #fff 25%, #777);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-.hero p {
-  margin-top: 10px;
-  font-size: 14px;
-  color: var(--muted);
-  line-height: 1.45;
-}
-.actions {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 11px;
-  margin-bottom: 24px;
-}
-.action {
-  position: relative;
-  background: var(--surface);
-  border: 1px solid var(--border2);
-  border-radius: var(--radius);
-  padding: 20px 12px;
-  text-align: center;
-  cursor: pointer;
-  overflow: hidden;
-  transition: all 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
-  user-select: none;
-}
-.action:active { transform: scale(0.97); }
-.action.primary {
-  border-color: rgba(0,255,163,0.28);
-  background: linear-gradient(160deg, rgba(0,255,163,0.09), rgba(59,130,246,0.05));
-}
-.action.primary:active {
-  box-shadow: 0 0 32px rgba(0,255,163,0.18);
-}
-.action-icon {
-  font-size: 30px;
-  margin-bottom: 8px;
-  line-height: 1;
-}
-.action-label {
-  font-weight: 700;
-  font-size: 13.5px;
-  letter-spacing: -0.2px;
-}
-.action-sub {
-  font-size: 11px;
-  color: var(--muted);
-  margin-top: 3px;
-}
-.section {
-  margin-bottom: 18px;
-}
-.section-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 10px;
-  padding: 0 4px;
-}
-.section-title {
-  font-size: 11px;
-  font-weight: 600;
-  color: var(--muted);
-  text-transform: uppercase;
-  letter-spacing: 0.8px;
-}
-.section-meta {
-  font-size: 11px;
-  color: var(--muted);
-  font-family: 'JetBrains Mono', monospace;
-}
-.twin {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-}
-.room {
-  position: relative;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  padding: 13px;
-  transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
-  overflow: hidden;
-}
-.room::after {
-  content: '';
-  position: absolute;
-  top: 0; left: 0; right: 0;
-  height: 2px;
-  background: transparent;
-  transition: background 0.3s;
-}
-.room.ok { border-color: rgba(0,255,163,0.22); background: linear-gradient(180deg, rgba(0,255,163,0.05), transparent); }
-.room.ok::after { background: var(--accent); }
-.room.warn { border-color: rgba(255,159,28,0.28); background: linear-gradient(180deg, rgba(255,159,28,0.06), transparent); }
-.room.warn::after { background: var(--orange); }
-.room.danger { border-color: rgba(255,77,106,0.32); background: linear-gradient(180deg, rgba(255,77,106,0.07), transparent); }
-.room.danger::after { background: var(--red); }
-.room-badge {
-  display: inline-flex;
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: 0.5px;
-  padding: 3px 7px;
-  border-radius: 6px;
-  margin-bottom: 7px;
-  text-transform: uppercase;
-}
-.room-badge.amiante { background: var(--red-dim); color: var(--red); }
-.room-badge.ok { background: var(--accent-dim); color: var(--accent); }
-.room-badge.warn { background: var(--orange-dim); color: var(--orange); }
-.room-badge.todo { background: rgba(255,255,255,0.06); color: var(--muted); }
-.room-name {
-  font-size: 12.5px;
-  font-weight: 600;
-  letter-spacing: -0.2px;
-  margin-bottom: 3px;
-}
-.room-status {
-  font-size: 11px;
-  color: var(--muted);
-  line-height: 1.35;
-}
-.marge-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 18px;
-  position: relative;
-  overflow: hidden;
-}
-.marge-card::before {
-  content: '';
-  position: absolute;
-  top: -40%;
-  right: -15%;
-  width: 160px;
-  height: 160px;
-  background: radial-gradient(circle, rgba(0,255,163,0.13), transparent 70%);
-  pointer-events: none;
-}
-.marge-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-}
-.marge-value {
-  font-size: 34px;
-  font-weight: 800;
-  letter-spacing: -1.4px;
-  color: var(--accent);
-  font-variant-numeric: tabular-nums;
-}
-.marge-label {
-  font-size: 12px;
-  color: var(--muted);
-  margin-top: 2px;
-}
-.marge-side {
-  text-align: right;
-}
-.marge-side-value {
-  font-size: 17px;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-}
-.marge-side-label {
-  font-size: 11px;
-  color: var(--muted);
-  margin-top: 2px;
-}
-.feed {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  overflow: hidden;
-}
-.feed-item {
-  display: flex;
-  gap: 11px;
-  padding: 13px 15px;
-  border-bottom: 1px solid var(--border);
-  animation: slideIn 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-.feed-item:last-child { border-bottom: none; }
-@keyframes slideIn {
-  from { opacity: 0; transform: translateY(-8px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-.feed-time {
-  font-size: 11px;
-  font-family: 'JetBrains Mono', monospace;
-  color: var(--muted);
-  min-width: 36px;
-  padding-top: 1px;
-}
-.feed-body {
-  flex: 1;
-  font-size: 12.5px;
-  line-height: 1.4;
-  color: #d0d0d0;
-}
-.feed-delta {
-  font-size: 11.5px;
-  font-weight: 600;
-  font-family: 'JetBrains Mono', monospace;
-  color: var(--accent);
-  white-space: nowrap;
-  padding-top: 1px;
-}
-.feed-delta.neg { color: var(--red); }
-.bottom-bar {
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  z-index: 90;
-  padding: 11px 16px calc(11px + env(safe-area-inset-bottom));
-  background: rgba(5,5,5,0.88);
-  backdrop-filter: blur(28px) saturate(180%);
-  -webkit-backdrop-filter: blur(28px) saturate(180%);
-  border-top: 1px solid var(--border);
-  display: flex;
-  align-items: center;
-  gap: 11px;
-}
-.mic-btn {
-  width: 50px;
-  height: 50px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, #00ffa3, #00d4ff);
-  border: none;
-  color: #000;
-  font-size: 20px;
-  display: grid;
-  place-items: center;
-  cursor: pointer;
-  flex-shrink: 0;
-  transition: all 0.2s;
-  box-shadow: 0 4px 18px rgba(0,255,163,0.28);
-}
-.mic-btn:active { transform: scale(0.94); }
-.mic-btn.recording {
-  background: linear-gradient(135deg, #ff4d6a, #ff9f1c);
-  box-shadow: 0 4px 22px rgba(255,77,106,0.4);
-  animation: rec-pulse 1.2s ease-in-out infinite;
-}
-@keyframes rec-pulse {
-  0%, 100% { box-shadow: 0 4px 22px rgba(255,77,106,0.4); }
-  50% { box-shadow: 0 4px 30px rgba(255,77,106,0.55); }
-}
-.cmd-input {
-  flex: 1;
-  background: var(--surface2);
-  border: 1px solid var(--border2);
-  border-radius: 14px;
-  padding: 13px 15px;
-  color: var(--text);
-  font-size: 15px;
-  font-family: inherit;
-  outline: none;
-  transition: border-color 0.2s;
-}
-.cmd-input:focus { border-color: rgba(0,255,163,0.4); }
-.cmd-input::placeholder { color: var(--muted); }
-#camera {
-  position: fixed;
-  inset: 0;
-  z-index: 200;
-  background: #000;
-  display: none;
-  flex-direction: column;
-}
-#camera.active { display: flex; }
-#camera video {
-  flex: 1;
-  width: 100%;
-  object-fit: cover;
-}
-.cam-ui {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  pointer-events: none;
-}
-.cam-top {
-  padding: 18px;
-  padding-top: calc(18px + env(safe-area-inset-top));
-  display: flex;
-  justify-content: space-between;
-}
-.cam-bottom {
-  padding: 28px 20px calc(28px + env(safe-area-inset-bottom));
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  pointer-events: auto;
-}
-.cam-close {
-  width: 42px;
-  height: 42px;
-  border-radius: 50%;
-  border: 1.5px solid rgba(255,255,255,0.45);
-  background: rgba(0,0,0,0.45);
-  color: #fff;
-  font-size: 17px;
-  display: grid;
-  place-items: center;
-  cursor: pointer;
-  pointer-events: auto;
-}
-.cam-shutter {
-  width: 70px;
-  height: 70px;
-  border-radius: 50%;
-  background: #fff;
-  border: 4px solid rgba(255,255,255,0.25);
-  box-shadow: 0 0 0 2px #fff;
-  cursor: pointer;
-  pointer-events: auto;
-}
-.cam-hint {
-  position: absolute;
-  bottom: 130px;
-  left: 50%;
-  transform: translateX(-50%);
-  background: rgba(0,0,0,0.55);
-  backdrop-filter: blur(8px);
-  padding: 8px 16px;
-  border-radius: 20px;
-  font-size: 13px;
-  color: #fff;
-  white-space: nowrap;
-}
-.toast {
-  position: fixed;
-  top: calc(68px + env(safe-area-inset-top));
-  left: 50%;
-  transform: translateX(-50%) translateY(-16px);
-  background: rgba(12,12,12,0.96);
-  border: 1px solid rgba(0,255,163,0.3);
-  color: var(--accent);
-  padding: 11px 18px;
-  border-radius: 14px;
-  font-size: 13px;
-  font-weight: 500;
-  z-index: 300;
-  opacity: 0;
-  pointer-events: none;
-  transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
-  box-shadow: 0 8px 32px rgba(0,0,0,0.45);
-  max-width: 88%;
-  text-align: center;
-}
-.toast.show {
-  opacity: 1;
-  transform: translateX(-50%) translateY(0);
-}
-.analyzing { position: relative; }
-.analyzing::after {
-  content: '';
-  position: absolute;
-  left: 0; right: 0;
-  height: 2px;
-  background: linear-gradient(90deg, transparent, var(--accent), transparent);
-  animation: scan 1.15s ease-in-out infinite;
-  top: 0;
-}
-@keyframes scan {
-  0% { top: 0; opacity: 0; }
-  20% { opacity: 1; }
-  80% { opacity: 1; }
-  100% { top: 100%; opacity: 0; }
-}
-.particle {
-  position: fixed;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  pointer-events: none;
-  z-index: 250;
-  animation: particle-fly 0.8s ease-out forwards;
-}
-@keyframes particle-fly {
-  to {
-    transform: translate(var(--tx), var(--ty)) scale(0);
-    opacity: 0;
-  }
-}
-.install-banner {
-  display: none;
-  position: fixed;
-  bottom: calc(80px + env(safe-area-inset-bottom));
-  left: 16px;
-  right: 16px;
-  z-index: 95;
-  background: linear-gradient(135deg, rgba(0,255,163,0.12), rgba(59,130,246,0.1));
-  border: 1px solid rgba(0,255,163,0.3);
-  border-radius: 16px;
-  padding: 14px 16px;
-  backdrop-filter: blur(12px);
-  animation: slideUp 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-@keyframes slideUp {
-  from { opacity: 0; transform: translateY(20px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-.install-banner.show { display: flex; align-items: center; gap: 12px; }
-.install-banner p {
-  flex: 1;
-  font-size: 13px;
-  line-height: 1.35;
-}
-.install-banner button {
-  background: var(--accent);
-  color: #000;
-  border: none;
-  border-radius: 10px;
-  padding: 9px 14px;
-  font-weight: 700;
-  font-size: 13px;
-  cursor: pointer;
-  white-space: nowrap;
-}
-.share-sheet {
-  display: none;
-  position: fixed;
-  inset: 0;
-  z-index: 150;
-  background: rgba(0,0,0,0.7);
-  backdrop-filter: blur(8px);
-  align-items: flex-end;
-  justify-content: center;
-}
-.share-sheet.show { display: flex; }
-.share-content {
-  background: var(--surface);
-  border-radius: 24px 24px 0 0;
-  padding: 24px 20px calc(24px + env(safe-area-inset-bottom));
-  width: 100%;
-  max-width: 480px;
-  animation: slideUp 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-.share-content h3 {
-  font-size: 17px;
-  font-weight: 700;
-  margin-bottom: 6px;
-}
-.share-content p {
-  font-size: 13px;
-  color: var(--muted);
-  margin-bottom: 18px;
-}
-.share-btns {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-}
-.share-btns button {
-  background: var(--surface2);
-  border: 1px solid var(--border2);
-  border-radius: 14px;
-  padding: 14px;
-  color: var(--text);
-  font-size: 14px;
-  font-weight: 600;
-  cursor: pointer;
-}
-.share-btns button.primary {
-  background: linear-gradient(135deg, rgba(0,255,163,0.15), rgba(59,130,246,0.1));
-  border-color: rgba(0,255,163,0.35);
-  color: var(--accent);
-}
+:root{--bg:#050505;--s:#0c0c0c;--s2:#141414;--b:rgba(255,255,255,.07);--t:#f2f2f2;--m:#777;--a:#00ffa3;--ad:rgba(0,255,163,.12);--r:#ff4d6a;--o:#ff9f1c}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:var(--bg);color:var(--t);font-family:Inter,-apple-system,system-ui,sans-serif;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse 80% 50% at 50% -20%,rgba(0,255,163,.07),transparent),radial-gradient(ellipse 50% 40% at 100% 60%,rgba(59,130,246,.04),transparent);pointer-events:none;z-index:0}
+header{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:12px;padding:14px 16px;padding-top:calc(14px + env(safe-area-inset-top));background:rgba(5,5,5,.8);backdrop-filter:blur(20px);border-bottom:1px solid var(--b)}
+.logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:17px;letter-spacing:-.4px}
+.logo-mark{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,#00ffa3,#3b82f6);display:grid;place-items:center;font-size:11px;font-weight:900;color:#000}
+.logo span{color:var(--a)}
+.live{margin-left:auto;font-size:11px;font-weight:600;color:var(--a);background:var(--ad);padding:4px 9px;border-radius:20px;display:flex;align-items:center;gap:5px}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--a);box-shadow:0 0 6px var(--a);animation:p 2s infinite}
+@keyframes p{50%{opacity:.4}}
+main{position:relative;z-index:1;max-width:480px;margin:0 auto;padding:12px 14px 140px}
+.card{background:var(--s);border:1px solid var(--b);border-radius:16px;padding:14px;margin-bottom:12px}
+.card h3{font-size:11px;font-weight:600;color:var(--m);text-transform:uppercase;letter-spacing:.6px;margin-bottom:10px}
+.ug{font-size:22px;font-weight:800;letter-spacing:-.5px}
+.addr{font-size:13px;color:var(--m);margin-top:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.pill{font-size:11px;padding:4px 9px;border-radius:20px;background:rgba(255,255,255,.06);color:var(--m)}
+.pill.ok{background:var(--ad);color:var(--a)}
+.pill.warn{background:rgba(255,159,28,.12);color:var(--o)}
+.btn{display:block;width:100%;border:0;border-radius:14px;padding:14px;font-weight:700;font-size:14px;cursor:pointer;margin-top:8px}
+.btn.main{background:linear-gradient(135deg,#00ffa3,#00c6ff);color:#000}
+.btn.sec{background:var(--s2);color:var(--t);border:1px solid var(--b)}
+.list{display:flex;flex-direction:column;gap:6px}
+.item{display:flex;align-items:center;gap:10px;padding:10px;background:var(--s2);border-radius:12px}
+.item input{accent-color:var(--a);width:18px;height:18px}
+.item .name{flex:1;font-size:13px;font-weight:500}
+.item .q{font-family:JetBrains Mono,monospace;font-size:13px;font-weight:600;color:var(--a);min-width:42px;text-align:right}
+.item .diag{font-size:10px;padding:2px 6px;border-radius:6px}
+.item .diag.ok{background:var(--ad);color:var(--a)}
+.item .diag.comp{background:rgba(255,159,28,.15);color:var(--o)}
+.item .diag.block{background:rgba(255,77,106,.15);color:var(--r)}
+textarea,input[type=text]{width:100%;background:var(--s2);border:1px solid var(--b);border-radius:12px;padding:12px;color:var(--t);font-size:14px;font-family:inherit;outline:none;margin-top:8px}
+.feed{font-size:12.5px}
+.feed div{padding:8px 0;border-bottom:1px solid var(--b);display:flex;gap:8px}
+.feed .t{color:var(--m);font-family:JetBrains Mono,monospace;min-width:36px}
+.toast{position:fixed;top:calc(70px + env(safe-area-inset-top));left:50%;transform:translateX(-50%) translateY(-12px);background:#111;border:1px solid rgba(0,255,163,.3);color:var(--a);padding:10px 16px;border-radius:12px;font-size:13px;z-index:200;opacity:0;transition:.25s;pointer-events:none;max-width:90%;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.sheet{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.6);display:none;align-items:flex-end;justify-content:center}
+.sheet.show{display:flex}
+.sheet-in{background:var(--s);width:100%;max-width:480px;border-radius:20px 20px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));max-height:88dvh;overflow:auto}
+.sheet-in h3{font-size:16px;font-weight:800;margin-bottom:4px}
+.muted{font-size:12px;color:var(--m);margin-bottom:12px}
 </style>
 </head>
 <body>
 <header>
-  <div class="logo">
-    <div class="logo-mark">S</div>
-    Site<span>Mind</span>
-  </div>
-  <div class="header-actions">
-    <button class="icon-btn" onclick="openShare()" title="Partager">↗</button>
-    <div class="live">
-      <div class="live-dot"></div>
-      LIVE
-    </div>
-  </div>
+  <div class="logo"><div class="logo-mark">SM</div>Site<span>Mind</span></div>
+  <div class="live"><div class="dot"></div>LIVE</div>
 </header>
-
 <main>
-  <div class="hero">
-    <div class="hero-badge">● Cerveau autonome · v0.1</div>
-    <h1>Le chantier<br>se pense seul</h1>
-    <p>Photo ou voix. Le reste est automatique.</p>
+  <div class="card">
+    <h3>Logement en cours</h3>
+    <div class="ug" id="ug">106750</div>
+    <div class="addr">105 Rue des États-Unis · Bruay-la-Buissière · Scénario 13</div>
+    <div class="row">
+      <span class="pill ok" id="diagPill">Diag amiante lu</span>
+      <span class="pill" id="vtePill">VTE non commencée</span>
+    </div>
+    <button class="btn sec" onclick="changeUg()">Changer de logement</button>
   </div>
 
-  <div class="actions">
-    <div class="action primary" onclick="openCamera()">
-      <div class="action-icon">◎</div>
-      <div class="action-label">Photo action</div>
-      <div class="action-sub">Preuve + détection</div>
-    </div>
-    <div class="action" onclick="quickVoice()">
-      <div class="action-icon">◈</div>
-      <div class="action-label">Commande</div>
-      <div class="action-sub">Langage naturel</div>
-    </div>
+  <div class="card">
+    <h3>VTE intelligente</h3>
+    <div class="muted">Quantités anticipées (logements similaires) + saisie libre</div>
+    <div class="list" id="antList"></div>
+    <textarea id="freeTxt" rows="2" placeholder="Ajoute ou précise… Ex : 2 trappes BP, murs froids 14 m², 1 VMC"></textarea>
+    <button class="btn main" onclick="launchVte()">Valider la VTE</button>
   </div>
 
-  <div class="section">
-    <div class="section-header">
-      <div class="section-title">Jumeau · 106750</div>
-      <div class="section-meta">4 zones</div>
-    </div>
-    <div class="twin" id="twin"></div>
+  <div class="card">
+    <h3>Diag amiante · Droit d’intervenir</h3>
+    <div class="list" id="diagList"></div>
   </div>
 
-  <div class="section">
-    <div class="section-header">
-      <div class="section-title">Radar marge</div>
-      <div class="section-meta">temps réel</div>
-    </div>
-    <div class="marge-card">
-      <div class="marge-top">
-        <div>
-          <div class="marge-value" id="marge">+4 820 €</div>
-          <div class="marge-label">vs bon de commande</div>
-        </div>
-        <div class="marge-side">
-          <div class="marge-side-value" id="heures">37.5 h</div>
-          <div class="marge-side-label">restantes</div>
-        </div>
-      </div>
-    </div>
+  <div class="card">
+    <h3>Prise de cotes menuiserie (MEXT)</h3>
+    <div class="muted">Mode moderne · photo + dictée</div>
+    <button class="btn sec" onclick="openCotes()">Ouvrir prise de cotes</button>
+    <div id="cotesResult" style="margin-top:10px;font-size:13px;display:none"></div>
   </div>
 
-  <div class="section">
-    <div class="section-header">
-      <div class="section-title">Conducteur autonome</div>
-      <div class="section-meta">agent actif</div>
-    </div>
+  <div class="card">
+    <h3>Conducteur autonome</h3>
     <div class="feed" id="feed">
-      <div class="feed-item">
-        <div class="feed-time">14:02</div>
-        <div class="feed-body">Équipe 2 libre demain 08h-12h → propose 106750 façade BP</div>
-        <div class="feed-delta">+1.8j</div>
-      </div>
-      <div class="feed-item">
-        <div class="feed-time">13:47</div>
-        <div class="feed-body">Diag amiante PDF analysé · 3 zones Pp · règles appliquées</div>
-        <div class="feed-delta">auto</div>
-      </div>
-      <div class="feed-item">
-        <div class="feed-time">13:31</div>
-        <div class="feed-body">Photo Gamma liée · preuve trappe étage F validée</div>
-        <div class="feed-delta">✓</div>
-      </div>
+      <div><span class="t">16:01</span><span>3 logements similaires trouvés → quantités anticipées</span></div>
+      <div><span class="t">15:58</span><span>Diag amiante analysé · 1 zone nécessite sondage</span></div>
     </div>
   </div>
 </main>
 
-<div class="bottom-bar">
-  <button class="mic-btn" id="mic" onclick="toggleMic()">◉</button>
-  <input class="cmd-input" id="cmd" type="text" placeholder="Dis ce que tu fais…" autocomplete="off" onkeydown="if(event.key==='Enter')runCommand()">
-</div>
-
-<div class="install-banner" id="installBanner">
-  <p><strong>Ajouter à l’écran d’accueil</strong><br>Pour l’utiliser comme une vraie app</p>
-  <button onclick="promptInstall()">Installer</button>
-</div>
-
-<div id="camera">
-  <video id="video" autoplay playsinline muted></video>
-  <div class="cam-ui">
-    <div class="cam-top">
-      <button class="cam-close" onclick="closeCamera()">✕</button>
-    </div>
-    <div class="cam-hint">Cadre la zone de travaux</div>
-    <div class="cam-bottom">
-      <button class="cam-shutter" onclick="capture()"></button>
-    </div>
+<div class="sheet" id="cotesSheet" onclick="if(event.target===this)this.classList.remove('show')">
+  <div class="sheet-in">
+    <h3>Prise de cotes MEXT</h3>
+    <div class="muted">Dicte ou tape les dimensions</div>
+    <input type="text" id="coteInput" placeholder="Ex : 120 x 135 oscillo-battant blanc">
+    <button class="btn main" style="margin-top:12px" onclick="saveCote()">Enregistrer la cote</button>
+    <button class="btn sec" onclick="document.getElementById('cotesSheet').classList.remove('show')">Fermer</button>
   </div>
 </div>
-
-<div class="share-sheet" id="shareSheet" onclick="if(event.target===this)closeShare()">
-  <div class="share-content">
-    <h3>Partager SiteMind</h3>
-    <p>Envoie le lien à la direction ou aux collègues. Ils l’ajoutent en 10 secondes sur leur iPhone.</p>
-    <div class="share-btns">
-      <button class="primary" onclick="nativeShare()">Partager le lien</button>
-      <button onclick="copyLink()">Copier le lien</button>
-    </div>
-  </div>
-</div>
-
 <div class="toast" id="toast"></div>
-
 <script>
-// Register service worker
-if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('./sw.js').catch(() => {});
-}
-
-const state = {
-  rooms: {
-    "rdc-bp": { name: "RDC — Façade BP", status: "Trappe 30×30 manquante", level: "danger", badge: "amiante", badgeText: "Amiante" },
-    "rdc-bs": { name: "RDC — Façade BS", status: "Isolation partielle 5 cm", level: "warn", badge: "warn", badgeText: "En cours" },
-    "etage-f": { name: "Étage — Façade F", status: "Trappe posée + prouvée", level: "ok", badge: "ok", badgeText: "Validé" },
-    "etage-j": { name: "Étage — Façade J", status: "VTE radiateur à faire", level: "", badge: "todo", badgeText: "À faire" }
-  },
-  marge: 4820,
-  heures: 37.5
-};
-
-let deferredPrompt = null;
-window.addEventListener('beforeinstallprompt', (e) => {
-  e.preventDefault();
-  deferredPrompt = e;
-  setTimeout(() => {
-    if (!window.matchMedia('(display-mode: standalone)').matches) {
-      document.getElementById('installBanner').classList.add('show');
-    }
-  }, 2500);
-});
-
-function promptInstall() {
-  if (deferredPrompt) {
-    deferredPrompt.prompt();
-    deferredPrompt.userChoice.then(() => {
-      deferredPrompt = null;
-      document.getElementById('installBanner').classList.remove('show');
-    });
-  } else {
-    // iOS instructions
-    toast('Sur iPhone : bouton Partager → « Sur l’écran d’accueil »');
-  }
-}
-
-function $(id) { return document.getElementById(id); }
-
-function toast(msg, duration = 2800) {
-  const t = $("toast");
-  t.textContent = msg;
-  t.classList.add("show");
-  clearTimeout(t._timer);
-  t._timer = setTimeout(() => t.classList.remove("show"), duration);
-}
-
-function timeNow() {
-  const d = new Date();
-  return d.getHours().toString().padStart(2,"0") + ":" + d.getMinutes().toString().padStart(2,"0");
-}
-
-function addFeed(txt, delta = "auto", neg = false) {
-  const feed = $("feed");
-  const item = document.createElement("div");
-  item.className = "feed-item";
-  item.innerHTML = `
-    <div class="feed-time">${timeNow()}</div>
-    <div class="feed-body">${txt}</div>
-    <div class="feed-delta${neg ? " neg" : ""}">${delta}</div>
-  `;
-  feed.prepend(item);
-  while (feed.children.length > 8) feed.removeChild(feed.lastChild);
-}
-
-function renderTwin() {
-  const twin = $("twin");
-  twin.innerHTML = "";
-  Object.entries(state.rooms).forEach(([id, r]) => {
-    const el = document.createElement("div");
-    el.className = "room " + r.level;
-    el.dataset.room = id;
-    el.innerHTML = `
-      <div class="room-badge ${r.badge}">${r.badgeText}</div>
-      <div class="room-name">${r.name}</div>
-      <div class="room-status">${r.status}</div>
-    `;
-    twin.appendChild(el);
-  });
-  $("marge").textContent = (state.marge >= 0 ? "+" : "") + state.marge.toLocaleString("fr-FR") + " €";
-  $("heures").textContent = state.heures.toFixed(1) + " h";
-}
-
-function particles(x, y, color = "#00ffa3") {
-  for (let i = 0; i < 14; i++) {
-    const p = document.createElement("div");
-    p.className = "particle";
-    p.style.left = x + "px";
-    p.style.top = y + "px";
-    p.style.background = color;
-    const angle = (Math.PI * 2 * i) / 14;
-    const dist = 45 + Math.random() * 55;
-    p.style.setProperty("--tx", Math.cos(angle) * dist + "px");
-    p.style.setProperty("--ty", Math.sin(angle) * dist + "px");
-    document.body.appendChild(p);
-    setTimeout(() => p.remove(), 800);
-  }
-}
-
-let stream = null;
-async function openCamera() {
-  try {
-    stream = await navigator.mediaDevices.getUserMedia({
-      video: { facingMode: { ideal: "environment" }, width: { ideal: 1920 }, height: { ideal: 1080 } },
-      audio: false
-    });
-    $("video").srcObject = stream;
-    $("camera").classList.add("active");
-  } catch (e) {
-    toast("Caméra indisponible — mode simulation");
-    setTimeout(simulateCapture, 400);
-  }
-}
-function closeCamera() {
-  if (stream) {
-    stream.getTracks().forEach(t => t.stop());
-    stream = null;
-  }
-  $("camera").classList.remove("active");
-}
-function capture() {
-  closeCamera();
-  simulateCapture();
-}
-function simulateCapture() {
-  toast("Analyse en cours…");
-  const twin = $("twin");
-  twin.classList.add("analyzing");
-  
-  setTimeout(() => {
-    twin.classList.remove("analyzing");
-    state.rooms["rdc-bp"] = {
-      name: "RDC — Façade BP",
-      status: "Trappe 30×30 posée · preuve créée",
-      level: "ok",
-      badge: "ok",
-      badgeText: "Validé"
-    };
-    state.marge += 380;
-    state.heures = Math.max(0, state.heures - 1.5);
-    renderTwin();
-    addFeed("Photo analysée → Trappe BP détectée posée · preuve + marge recalculée", "+380 €");
-    toast("✓ Trappe BP validée automatiquement");
-    particles(window.innerWidth / 2, window.innerHeight * 0.32);
-  }, 1100);
-}
-
-function toggleMic() {
-  const mic = $("mic");
-  if (mic.classList.contains("recording")) {
-    mic.classList.remove("recording");
-    return;
-  }
-  mic.classList.add("recording");
-  toast("Écoute…");
-  setTimeout(() => {
-    mic.classList.remove("recording");
-    $("cmd").value = "trappe BP posée isolation 5cm";
-    runCommand();
-  }, 1600);
-}
-
-function quickVoice() {
-  $("cmd").value = "mur froid détecté étage J — créer tâche";
-  runCommand();
-}
-
-function runCommand() {
-  const raw = $("cmd").value.trim().toLowerCase();
-  if (!raw) return;
-  $("cmd").value = "";
-
-  if (raw.includes("trappe") && (raw.includes("bp") || raw.includes("façade bp"))) {
-    state.rooms["rdc-bp"] = {
-      name: "RDC — Façade BP",
-      status: "Trappe 30×30 posée (voix) · preuve",
-      level: "ok",
-      badge: "ok",
-      badgeText: "Validé"
-    };
-    state.marge += 320;
-    state.heures = Math.max(0, state.heures - 1.2);
-    renderTwin();
-    addFeed("Commande voix → Trappe BP marquée posée · preuve générée", "+320 €");
-    toast("✓ Trappe BP enregistrée");
-    particles(window.innerWidth / 2, 200);
-  }
-  else if (raw.includes("mur froid") || raw.includes("créer tâche") || raw.includes("étage j")) {
-    state.rooms["etage-j"] = {
-      name: "Étage — Façade J",
-      status: "Mur froid + VTE radiateur",
-      level: "warn",
-      badge: "warn",
-      badgeText: "Nouveau"
-    };
-    state.heures += 3.5;
-    state.marge -= 210;
-    renderTwin();
-    addFeed("Nouvelle tâche créée (mur froid) · planning recalculé · équipe alertée", "-210 €", true);
-    toast("Tâche créée + planning mis à jour");
-  }
-  else if (raw.includes("vts") || raw.includes("terminé") || raw.includes("fini")) {
-    addFeed("VTS déclenchée pour 106750 · dossier de preuve complet généré", "VTS");
-    toast("VTS lancée — dossier prêt");
-  }
-  else if (raw.includes("isolation")) {
-    state.rooms["rdc-bs"] = {
-      name: "RDC — Façade BS",
-      status: "Isolation 5 cm validée",
-      level: "ok",
-      badge: "ok",
-      badgeText: "Validé"
-    };
-    state.marge += 180;
-    state.heures = Math.max(0, state.heures - 0.8);
-    renderTwin();
-    addFeed("Isolation BS validée par commande · marge mise à jour", "+180 €");
-    toast("✓ Isolation validée");
-  }
-  else {
-    addFeed(`Commande reçue : « ${raw} » · agent en analyse…`, "…");
-    toast("Commande prise en compte");
-  }
-}
-
-function openShare() {
-  $("shareSheet").classList.add("show");
-}
-function closeShare() {
-  $("shareSheet").classList.remove("show");
-}
-function nativeShare() {
-  const url = location.href.split('?')[0];
-  if (navigator.share) {
-    navigator.share({
-      title: 'SiteMind — Cerveau de chantier',
-      text: 'Le premier cerveau autonome de chantier. Photo ou voix → action automatique.',
-      url: url
-    }).then(() => closeShare()).catch(() => {});
-  } else {
-    copyLink();
-  }
-}
-function copyLink() {
-  const url = location.href.split('?')[0];
-  navigator.clipboard.writeText(url).then(() => {
-    toast('Lien copié — envoie-le à la direction');
-    closeShare();
-  }).catch(() => {
-    toast(url);
-  });
-}
-
-renderTwin();
-setTimeout(() => toast("SiteMind prêt — mode chantier actif"), 500);
-
-// iOS standalone tip
-if (window.navigator.standalone === true) {
-  document.getElementById('installBanner').style.display = 'none';
-}
+const PREST=[{n:"Création trappes BP",q:2},{n:"Création trappes BS",q:1},{n:"Murs froids",q:12},{n:"Soufflage BP",q:28},{n:"Instal VMC",q:1},{n:"Rampant escalier",q:1},{n:"Plafond sdb",q:1},{n:"MEXT",q:1}];
+const DIAG=[{zone:"RDC Façade BP",status:"ok",label:"Autorisé"},{zone:"RDC Façade BS",status:"comp",label:"Diag complémentaire"},{zone:"Étage Façade",status:"ok",label:"Autorisé"},{zone:"Étage Jardin",status:"block",label:"Sondage amiante requis"}];
+let state={ug:"106750",items:PREST.map(p=>({...p,checked:true})),cotes:[]};
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');clearTimeout(t.tm);t.tm=setTimeout(()=>t.classList.remove('show'),2600)}
+function addFeed(txt){const f=document.getElementById('feed');const d=new Date();const tm=d.getHours().toString().padStart(2,'0')+':'+d.getMinutes().toString().padStart(2,'0');f.insertAdjacentHTML('afterbegin',`<div><span class="t">${tm}</span><span>${txt}</span></div>`)}
+function renderAnt(){document.getElementById('antList').innerHTML=state.items.map((it,i)=>`<div class="item"><input type="checkbox" ${it.checked?'checked':''} onchange="state.items[${i}].checked=this.checked"><div class="name">${it.n}</div><div class="q">${it.q}${/mur|soufflage/i.test(it.n)?' m²':''}</div></div>`).join('')}
+function renderDiag(){document.getElementById('diagList').innerHTML=DIAG.map(d=>`<div class="item"><div class="name">${d.zone}</div><div class="diag ${d.status}">${d.label}</div></div>`).join('')}
+function parseFree(txt){const t=(txt||'').toLowerCase();const found=[];if(/trappe.*bp|bp.*trappe/i.test(t)){const m=t.match(/(\d+)/);found.push({n:'Création trappes BP',q:m?+m[1]:1})}if(/trappe.*bs|bs.*trappe/i.test(t)){const m=t.match(/(\d+)/);found.push({n:'Création trappes BS',q:m?+m[1]:1})}if(/murs?\s*froids?|isolation/i.test(t)){const m=t.match(/(\d+(?:[.,]\d+)?)/);found.push({n:'Murs froids',q:m?parseFloat(m[1].replace(',','.')):10})}if(/soufflage/i.test(t)){const m=t.match(/(\d+(?:[.,]\d+)?)/);found.push({n:'Soufflage BP',q:m?parseFloat(m[1].replace(',','.')):20})}if(/vmc/i.test(t))found.push({n:'Instal VMC',q:1});if(/mext|menuiserie|cote/i.test(t))found.push({n:'MEXT',q:1});if(/rampant/i.test(t))found.push({n:'Rampant escalier',q:1});if(/plafond\s*sdb/i.test(t))found.push({n:'Plafond sdb',q:1});return found}
+function launchVte(){const free=parseFree(document.getElementById('freeTxt').value);free.forEach(f=>{const exist=state.items.find(x=>x.n===f.n);if(exist){exist.q=f.q;exist.checked=true}else state.items.push({...f,checked:true})});const chosen=state.items.filter(x=>x.checked);if(!chosen.length)return toast('Coche au moins une prestation');document.getElementById('vtePill').textContent='VTE validée';document.getElementById('vtePill').className='pill ok';addFeed(`VTE créée · ${chosen.length} prestations · quantités enregistrées`);toast('VTE intelligente validée');renderAnt();document.getElementById('freeTxt').value=''}
+function changeUg(){const u=prompt('Numéro de logement (UG)','106750');if(!u)return;state.ug=u;document.getElementById('ug').textContent=u;state.items=PREST.map(p=>({...p,q:Math.round(p.q*(0.8+Math.random()*0.5)),checked:true}));renderAnt();addFeed(`Logement ${u} chargé · quantités recalculées`);toast('Logement changé')}
+function openCotes(){document.getElementById('cotesSheet').classList.add('show')}
+function saveCote(){const v=document.getElementById('coteInput').value.trim();if(!v)return toast('Entre une cote');state.cotes.push(v);document.getElementById('cotesResult').style.display='block';document.getElementById('cotesResult').innerHTML='<b>Cotes enregistrées :</b><br>'+state.cotes.map(c=>'• '+c).join('<br>');document.getElementById('coteInput').value='';document.getElementById('cotesSheet').classList.remove('show');addFeed('Cote menuiserie : '+v);toast('Cote MEXT enregistrée')}
+renderAnt();renderDiag();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
+setTimeout(()=>toast('SiteMind prêt — VTE intelligente active'),500);
 </script>
 </body>
 </html>
